@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProtoLabs - Apresentação</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0a1628;--navy-mid:#0f2040;--navy-light:#162d54;
+--teal:#00d4a8;--teal-dim:#00a882;--teal-bg:#e6faf6;
+--accent:#3b7eff;--accent-dim:#1a5de0;
+--text-primary:#0a1628;--text-secondary:#4a5568;--text-muted:#9ca3af;
+--surface:#ffffff;--surface-2:#f7f9fc;--surface-3:#eef2f8;
+--border:#e2e8f0;
+--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:32px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--text-primary);background:#fff;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;line-height:1.15;letter-spacing:-0.02em}
+
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;display:flex;align-items:center;gap:8px}
+.nav-logo-dot{width:8px;height:8px;background:var(--teal);border-radius:50%;display:inline-block}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.7);font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-actions{display:flex;align-items:center;gap:0.75rem}
+.nav-badge{background:rgba(0,212,168,0.15);border:1px solid rgba(0,212,168,0.3);color:var(--teal);font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.nav-cta{background:var(--teal);color:var(--navy);font-size:13px;font-weight:800;padding:7px 13px;border-radius:var(--radius-sm);transition:transform 0.15s,background 0.15s}
+.nav-cta:hover{background:var(--teal-dim);transform:translateY(-1px)}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.container{max-width:1120px;margin:0 auto}
+.section-label{font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:1.5rem;color:var(--navy)}
+.section-subtitle{font-size:17px;color:var(--text-secondary);max-width:600px;line-height:1.75}
+
+/* HERO */
+#hero{background:var(--navy);min-height:100vh;display:flex;align-items:center;padding-top:60px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,126,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,126,255,0.05) 1px,transparent 1px);background-size:60px 60px;opacity:0.6}
+.hero-glow{position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,168,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(59,126,255,0.1) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:1120px;margin:0 auto;width:100%}
+.hero-top-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,168,0.1);border:1px solid rgba(0,212,168,0.25);border-radius:30px;padding:6px 16px;margin-bottom:2.5rem}
+.hero-top-badge span{color:var(--teal);font-size:13px;font-weight:500}
+.badge-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-title{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;color:#fff;margin-bottom:1.5rem;max-width:800px}
+.hero-title span{color:var(--teal)}
+.hero-sub{font-size:18px;color:rgba(255,255,255,0.6);max-width:560px;line-height:1.75;margin-bottom:3rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:var(--navy);font-weight:700;padding:14px 28px;border-radius:var(--radius-md);font-size:15px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform 0.15s,background 0.15s}
+.btn-primary:hover{background:var(--teal-dim);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#fff;font-weight:500;padding:14px 28px;border-radius:var(--radius-md);font-size:15px;border:1px solid rgba(255,255,255,0.25);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5)}
+.hero-stats{margin-top:5rem;display:flex;gap:3rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:3rem}
+.hero-stat .num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:#fff}
+.hero-stat .num span{color:var(--teal)}
+.hero-stat .lbl{font-size:13px;color:rgba(255,255,255,0.5);margin-top:2px}
+
+/* SOBRE */
+#sobre{background:var(--surface-2)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.sobre-visual{display:flex;flex-direction:column;gap:1rem}
+.sobre-card{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:box-shadow 0.2s,transform 0.2s,border-color 0.2s}
+.sobre-card:hover{transform:translateY(-2px);border-color:rgba(0,212,168,0.35);box-shadow:0 12px 34px rgba(10,22,40,0.08)}
+.icon-box{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.icon-box.teal{background:var(--teal-bg);color:var(--teal-dim)}
+.icon-box.blue{background:#eff4ff;color:#3b7eff}
+.icon-box.amber{background:#fff8e6;color:#d97706}
+.sobre-card h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.sobre-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+
+/* PROBLEMAS */
+#problemas{}
+.problems-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.problem-card{background:linear-gradient(180deg,#fff,var(--surface-2));border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;position:relative;overflow:hidden;transition:all 0.2s}
+.problem-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,168,0.1)}
+.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal);transform:scaleX(0);transition:transform 0.2s;transform-origin:left}
+.problem-card:hover::before{transform:scaleX(1)}
+.problem-icon{font-size:2rem;margin-bottom:1.25rem}
+.problem-card h3{font-size:16px;font-weight:700;margin-bottom:0.5rem;font-family:'Syne',sans-serif}
+.problem-card p{font-size:13.5px;color:var(--text-secondary);line-height:1.6}
+
+/* COMO FUNCIONA */
+#como-funciona{background:var(--navy);position:relative;overflow:hidden}
+#como-funciona .hero-grid{opacity:0.3}
+#como-funciona .section-label{color:var(--teal)}
+#como-funciona .section-title{color:#fff}
+.steps-container{display:flex;gap:0;margin-top:3rem;position:relative;z-index:2}
+.steps-container::before{content:'';position:absolute;top:32px;left:48px;right:48px;height:2px;background:linear-gradient(90deg,var(--teal),rgba(0,212,168,0.1));z-index:0}
+.step{flex:1;position:relative;z-index:1}
+.step-num{width:64px;height:64px;background:var(--navy-mid);border:2px solid var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--teal);margin:0 auto 1.25rem;position:relative}
+.step-num::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:rgba(0,212,168,0.08);z-index:-1}
+.step-content{text-align:center;padding:0 0.5rem}
+.step-content h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:0.5rem;font-family:'Syne',sans-serif}
+.step-content p{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6}
+.step-tag{display:inline-flex;background:rgba(0,212,168,0.12);border:1px solid rgba(0,212,168,0.25);color:var(--teal);font-size:11px;padding:2px 10px;border-radius:20px;margin-bottom:0.75rem;font-weight:500}
+
+/* CLASSIFICAÇÃO */
+.classif-grid{display:flex;gap:1rem;margin-top:3rem;flex-wrap:wrap;position:relative;z-index:2}
+.classif-item{flex:1;min-width:180px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-md);padding:1.25rem;display:flex;align-items:center;gap:0.75rem}
+.classif-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.dot-green{background:#22c55e}
+.dot-yellow{background:#eab308}
+.dot-red{background:#ef4444}
+.classif-item span{color:rgba(255,255,255,0.85);font-size:14px;font-weight:500}
+.classif-item small{display:block;color:rgba(255,255,255,0.4);font-size:12px;margin-top:2px}
+
+/* APRENDIZADO */
+#aprendizado{background:var(--surface-2)}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.learn-list{list-style:none;margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.learn-list li{display:flex;align-items:flex-start;gap:0.75rem;font-size:15px;color:var(--text-secondary);line-height:1.6}
+.check{width:20px;height:20px;background:var(--teal-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:11px;color:var(--teal-dim);font-weight:700}
+.role-cards{display:flex;flex-direction:column;gap:1rem}
+.role-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);padding:1.5rem;border-left:3px solid var(--teal)}
+.role-card h4{font-size:14px;font-weight:700;margin-bottom:0.5rem;font-family:'Syne',sans-serif;color:var(--navy)}
+.role-card p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.role-badge{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem;display:block}
+
+/* IMPACTO */
+#impacto{}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem}
+.metric-card{background:linear-gradient(180deg,var(--navy-mid),var(--navy));border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:2rem;text-align:center;position:relative;overflow:hidden}
+.metric-card::after{content:'';position:absolute;top:-40px;right:-40px;width:100px;height:100px;background:radial-gradient(circle,rgba(0,212,168,0.15),transparent 70%)}
+.metric-num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--teal);line-height:1}
+.metric-unit{font-size:1.5rem;color:rgba(0,212,168,0.6)}
+.metric-label{font-size:13px;color:rgba(255,255,255,0.5);margin-top:0.5rem}
+.metric-sub{font-size:12px;color:rgba(255,255,255,0.3);margin-top:4px}
+
+/* DEMO */
+#demo{background:var(--surface-2)}
+.demo-wrapper{background:var(--navy);border-radius:var(--radius-xl);overflow:hidden;margin-top:3rem;border:1px solid rgba(255,255,255,0.08);box-shadow:0 24px 80px rgba(10,22,40,0.16)}
+.demo-topbar{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.demo-dots{display:flex;gap:6px}
+.demo-dot{width:12px;height:12px;border-radius:50%}
+.demo-dot:nth-child(1){background:#ef4444}
+.demo-dot:nth-child(2){background:#eab308}
+.demo-dot:nth-child(3){background:#22c55e}
+.demo-topbar-title{font-size:13px;color:rgba(255,255,255,0.4);margin-left:auto;margin-right:auto;font-family:'DM Sans',sans-serif}
+.demo-body{padding:1.5rem;display:grid;grid-template-columns:200px 1fr;gap:1.5rem}
+.demo-sidebar{display:flex;flex-direction:column;gap:0.25rem}
+.demo-nav-item{padding:0.6rem 0.875rem;border-radius:var(--radius-sm);font-size:13px;color:rgba(255,255,255,0.5);cursor:default;display:flex;align-items:center;gap:0.5rem;transition:all 0.15s}
+.demo-nav-item.active{background:rgba(0,212,168,0.12);color:var(--teal);font-weight:500}
+.demo-nav-item:hover:not(.active){background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.7)}
+.demo-main{}
+.demo-filters{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.filter-btn{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:default;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.5);background:transparent;transition:all 0.15s}
+.filter-btn.active{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.comp-table{width:100%;border-collapse:collapse}
+.comp-table th{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0.5rem 0.75rem;text-align:left;border-bottom:1px solid rgba(255,255,255,0.06)}
+.comp-table td{padding:0.7rem 0.75rem;font-size:13px;color:rgba(255,255,255,0.75);border-bottom:1px solid rgba(255,255,255,0.04)}
+.comp-table tr:hover td{background:rgba(255,255,255,0.02)}
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.status-ok{background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.2)}
+.status-warn{background:rgba(234,179,8,0.12);color:#eab308;border:1px solid rgba(234,179,8,0.2)}
+.status-bad{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.15)}
+.demo-kits{margin-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);padding-top:1.25rem}
+.demo-kits-title{font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.75rem}
+.kits-row{display:flex;gap:0.75rem;flex-wrap:wrap}
+.kit-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-md);padding:0.875rem 1rem;flex:1;min-width:150px}
+.kit-card h5{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;font-family:'Syne',sans-serif}
+.kit-card p{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:8px}
+.kit-status{font-size:11px;color:var(--teal);font-weight:500;display:flex;align-items:center;gap:4px}
+.kit-status::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%}
+
+/* FOOTER */
+footer{background:var(--navy);padding:4rem 2rem 2rem;color:rgba(255,255,255,0.6)}
+.footer-inner{max-width:1120px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3rem;margin-bottom:3rem}
+.footer-brand{}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:24px;color:#fff;margin-bottom:0.5rem}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,0.4);max-width:260px;line-height:1.6}
+.footer-col h5{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-col li{font-size:13px;color:rgba(255,255,255,0.5)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.3)}
+.proto-badge{background:rgba(0,212,168,0.08);border:1px solid rgba(0,212,168,0.2);color:rgba(0,212,168,0.7);font-size:11px;padding:4px 12px;border-radius:20px}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+.nav-links{display:none}
+.nav-inner{padding:0 1rem}
+.nav-cta{display:none}
+.steps-container{flex-direction:column;gap:2rem}
+.steps-container::before{display:none}
+.sobre-grid,.learn-grid{grid-template-columns:1fr}
+.demo-body{grid-template-columns:1fr}
+.demo-sidebar{flex-direction:row;flex-wrap:wrap}
+}
+
+/* SMOOTH REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="nav-logo-dot"></span>
+      ProtoLabs
+    </div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#impacto">Impacto</a></li>
+      <li><a href="#demo">Demonstração</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-badge">IFPE</span>
+      <a class="nav-cta" href="protolabs-aluguel.html">Catálogo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content container">
+    <div class="hero-top-badge">
+      <span class="badge-dot"></span>
+      <span>Projeto Acadêmico — Instituto Federal de Pernambuco</span>
+    </div>
+    <h1 class="hero-title">Transformando descarte eletrônico em <span>aprendizado técnico real</span></h1>
+    <p class="hero-sub">Uma iniciativa acadêmica para integrar teoria, prática e sustentabilidade no ensino de eletrônica.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="protolabs-aluguel.html">Ver catálogo</a>
+      <button class="btn-outline" onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})">Entenda o projeto</button>
+      <button class="btn-outline" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">Como funciona</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">240<span>+</span></div><div class="lbl">Componentes reaproveitados</div></div>
+      <div class="hero-stat"><div class="num">38<span></span></div><div class="lbl">Alunos envolvidos</div></div>
+      <div class="hero-stat"><div class="num">12<span></span></div><div class="lbl">Kits educacionais montados</div></div>
+      <div class="hero-stat"><div class="num">87<span>%</span></div><div class="lbl">Taxa de aproveitamento</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div>
+        <p class="section-label">O Problema</p>
+        <h2 class="section-title">O ensino técnico precisa de prática real</h2>
+        <p class="section-subtitle">Os cursos técnicos de eletrônica enfrentam um paradoxo crescente: o currículo exige formação prática, mas os recursos disponíveis raramente permitem isso. Componentes custam caro, o descarte eletrônico é inadequado, e os alunos concluem o curso sem contato real com falhas e diagnósticos.</p>
+        <p style="margin-top:1.5rem;font-size:15px;color:var(--text-secondary);line-height:1.75">O ProtoLabs propõe uma solução sistêmica: coletar, diagnosticar, recuperar e redistribuir componentes eletrônicos descartados, criando um ecossistema de aprendizagem baseado em situações reais de laboratório.</p>
+      </div>
+      <div class="sobre-visual">
+        <div class="sobre-card reveal">
+          <div class="icon-box teal">⚡</div>
+          <div>
+            <h4>Prática com componentes reais</h4>
+            <p>Alunos trabalham com resistores, capacitores, transistores e circuitos integrados provenientes de equipamentos descartados.</p>
+          </div>
+        </div>
+        <div class="sobre-card reveal">
+          <div class="icon-box blue">🔬</div>
+          <div>
+            <h4>Diagnóstico técnico supervisionado</h4>
+            <p>Cada componente é testado, classificado e validado por professores, garantindo rigor técnico e aprendizado efetivo.</p>
+          </div>
+        </div>
+        <div class="sobre-card reveal">
+          <div class="icon-box teal">♻️</div>
+          <div>
+            <h4>Impacto ambiental positivo</h4>
+            <p>Redução de resíduos eletrônicos descartados de forma inadequada, com reaproveitamento de materiais de valor técnico.</p>
+          </div>
+        </div>
+        <div class="sobre-card reveal">
+          <div class="icon-box amber">📦</div>
+          <div>
+            <h4>Redistribuição estruturada</h4>
+            <p>Componentes aprovados são disponibilizados em kits educacionais ou via aluguel controlado para turmas do IFPE.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMAS -->
+<section id="problemas">
+  <div class="container">
+    <p class="section-label">Problemas Identificados</p>
+    <h2 class="section-title">O que o ProtoLabs resolve</h2>
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon">🛠️</div>
+        <h3>Falta de prática técnica</h3>
+        <p>Aulas predominantemente teóricas deixam lacunas na formação do técnico. O ProtoLabs garante atividades práticas reais como parte do processo de aprendizagem.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">💸</div>
+        <h3>Acesso limitado a componentes</h3>
+        <p>O alto custo de materiais eletrônicos impede que laboratórios escolares ofereçam experiências adequadas. O reaproveitamento quebra essa barreira.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">🗑️</div>
+        <h3>Descarte eletrônico inadequado</h3>
+        <p>O lixo eletrônico é um problema ambiental grave. O projeto cria uma cadeia de reaproveitamento que reduz o impacto negativo no meio ambiente.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">📉</div>
+        <h3>Distância teoria–mercado</h3>
+        <p>Técnicos formados sem contato com falhas reais enfrentam dificuldades no mercado. O ProtoLabs prepara os alunos para cenários técnicos autênticos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="hero-grid"></div>
+  <div class="container">
+    <p class="section-label">Fluxo Operacional</p>
+    <h2 class="section-title">Como o sistema funciona</h2>
+    <div class="steps-container">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <span class="step-tag">Entrada</span>
+          <h3>Coleta</h3>
+          <p>Pontos de descarte eletrônico recebem equipamentos e componentes fora de uso de fontes externas e internas ao IFPE.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <span class="step-tag">Processo</span>
+          <h3>Triagem</h3>
+          <p>Separação inicial por categoria de componente: resistores, capacitores, semicondutores, circuitos integrados e outros.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <span class="step-tag">Alunos</span>
+          <h3>Diagnóstico</h3>
+          <p>Estudantes realizam testes elétricos com orientação dos professores para verificar funcionamento de cada componente.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <span class="step-tag">Resultado</span>
+          <h3>Classificação</h3>
+          <p>Cada componente recebe um status técnico baseado nos resultados dos testes realizados em laboratório.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <span class="step-tag">Saída</span>
+          <h3>Redistribuição</h3>
+          <p>Componentes aprovados são montados em kits educacionais ou disponibilizados via sistema de aluguel controlado.</p>
+        </div>
+      </div>
+    </div>
+    <div class="classif-grid">
+      <div class="classif-item reveal">
+        <div class="classif-dot dot-green"></div>
+        <div>
+          <span>Funcional</span>
+          <small>Aprovado para uso direto em kits</small>
+        </div>
+      </div>
+      <div class="classif-item reveal">
+        <div class="classif-dot dot-yellow"></div>
+        <div>
+          <span>Funcional com restrição</span>
+          <small>Uso limitado, indicado com aviso</small>
+        </div>
+      </div>
+      <div class="classif-item reveal">
+        <div class="classif-dot dot-red"></div>
+        <div>
+          <span>Não funcional</span>
+          <small>Descartado via coleta seletiva</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APRENDIZADO -->
+<section id="aprendizado" style="background:var(--surface-2)">
+  <div class="container">
+    <div class="learn-grid">
+      <div>
+        <p class="section-label">Diferencial Educacional</p>
+        <h2 class="section-title">Aprendizado baseado em situações reais</h2>
+        <p style="font-size:15px;color:var(--text-secondary);line-height:1.75">O ProtoLabs não simula problemas — utiliza equipamentos com falhas reais. Isso cria uma experiência formativa única, alinhada às demandas do mercado técnico.</p>
+        <ul class="learn-list">
+          <li><span class="check">✓</span>Diagnóstico de falhas em componentes reais com multímetro e osciloscópio</li>
+          <li><span class="check">✓</span>Identificação de defeitos típicos do mercado (curto, circuito aberto, degradação)</li>
+          <li><span class="check">✓</span>Documentação técnica de resultados e laudos de componentes</li>
+          <li><span class="check">✓</span>Trabalho colaborativo em equipes com supervisão docente</li>
+          <li><span class="check">✓</span>Preparação direta para o ambiente técnico profissional</li>
+        </ul>
+      </div>
+      <div class="role-cards">
+        <div class="role-card reveal">
+          <span class="role-badge">Alunos</span>
+          <h4>Protagonistas do processo técnico</h4>
+          <p>Realizam testes, documentam resultados, montam kits e desenvolvem competências técnicas por meio da prática contínua com componentes reais.</p>
+        </div>
+        <div class="role-card reveal">
+          <span class="role-badge">Professores</span>
+          <h4>Supervisão e garantia de qualidade</h4>
+          <p>Orientam os processos de diagnóstico, validam as classificações técnicas e garantem a confiabilidade dos laudos gerados pelos alunos.</p>
+        </div>
+        <div class="role-card reveal">
+          <span class="role-badge">ProtoLabs</span>
+          <h4>Organização e infraestrutura</h4>
+          <p>Coordena coleta, triagem, estoque e redistribuição. Mantém o ecossistema funcionando e expande a rede de parceiros para doação de materiais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto">
+  <div class="container">
+    <p class="section-label">Métricas do Projeto</p>
+    <h2 class="section-title">Impacto mensurável</h2>
+    <p class="section-subtitle">Dados do período piloto de implementação do ProtoLabs no IFPE — Pernambuco.</p>
+    <div class="metrics-grid">
+      <div class="metric-card reveal">
+        <div class="metric-num">240<span class="metric-unit">+</span></div>
+        <div class="metric-label">Componentes reaproveitados</div>
+        <div class="metric-sub">Resistores, capacitores, semicondutores e CIs</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-num">38</div>
+        <div class="metric-label">Alunos envolvidos</div>
+        <div class="metric-sub">Turmas do curso técnico de eletrônica</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-num">12</div>
+        <div class="metric-label">Kits educacionais montados</div>
+        <div class="metric-sub">Disponíveis para empréstimo e uso em aula</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-num">87<span class="metric-unit">%</span></div>
+        <div class="metric-label">Taxa de aproveitamento</div>
+        <div class="metric-sub">Componentes classificados como funcionais</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-num">4<span class="metric-unit">x</span></div>
+        <div class="metric-label">Aumento de aulas práticas</div>
+        <div class="metric-sub">Comparado ao período anterior ao projeto</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-num">3</div>
+        <div class="metric-label">Pontos de coleta ativos</div>
+        <div class="metric-sub">Dentro e fora do campus do IFPE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" style="background:var(--surface-2)">
+  <div class="container">
+    <p class="section-label">Demonstração</p>
+    <h2 class="section-title">Catálogo de componentes</h2>
+    <p class="section-subtitle">Visualização do sistema de controle de estoque e status dos componentes disponíveis.</p>
+    <div class="demo-wrapper">
+      <div class="demo-topbar">
+        <div class="demo-dots">
+          <div class="demo-dot"></div>
+          <div class="demo-dot"></div>
+          <div class="demo-dot"></div>
+        </div>
+        <span class="demo-topbar-title">ProtoLabs — Painel de Controle</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-sidebar">
+          <div class="demo-nav-item active">📦 Componentes</div>
+          <div class="demo-nav-item">🧩 Kits</div>
+          <div class="demo-nav-item">📋 Laudos</div>
+          <div class="demo-nav-item">🔄 Coletas</div>
+          <div class="demo-nav-item">📊 Relatórios</div>
+          <div class="demo-nav-item">⚙️ Configurações</div>
+        </div>
+        <div class="demo-main">
+          <div class="demo-filters">
+            <button class="filter-btn active">Todos</button>
+            <button class="filter-btn" onclick="filterDemo('Funcional')">Funcionais</button>
+            <button class="filter-btn" onclick="filterDemo('Restrito')">Restritos</button>
+            <button class="filter-btn" onclick="filterDemo('Não funcional')">Não funcionais</button>
+          </div>
+          <table class="comp-table" id="comp-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Componente</th>
+                <th>Tipo</th>
+                <th>Qtd.</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="comp-tbody"></tbody>
+          </table>
+          <div class="demo-kits">
+            <div class="demo-kits-title">Kits disponíveis para empréstimo</div>
+            <div class="kits-row">
+              <div class="kit-card">
+                <h5>Kit Eletrônica Básica</h5>
+                <p>Resistores, capacitores e LEDs variados</p>
+                <span class="kit-status">Disponível — 4 unidades</span>
+              </div>
+              <div class="kit-card">
+                <h5>Kit Semicondutores</h5>
+                <p>Transistores BJT, MOSFETs e diodos</p>
+                <span class="kit-status">Disponível — 2 unidades</span>
+              </div>
+              <div class="kit-card">
+                <h5>Kit CIs Lógicos</h5>
+                <p>Portas lógicas 74xx e operacionais</p>
+                <span class="kit-status">Disponível — 3 unidades</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">ProtoLabs</div>
+        <p class="footer-tagline">Projeto acadêmico de reaproveitamento de componentes eletrônicos para fins educacionais.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Projeto</h5>
+        <ul>
+          <li>Sobre o ProtoLabs</li>
+          <li>Como funciona</li>
+          <li>Impacto educacional</li>
+          <li>Modelos de redistribuição</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Instituição</h5>
+        <ul>
+          <li>IFPE — Pernambuco</li>
+          <li>Curso Técnico de Eletrônica</li>
+          <li>Laboratório de Eletrônica</li>
+          <li>Coordenação de área</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contato fictício</h5>
+        <ul>
+          <li>protolabs@ifpe.edu.br</li>
+          <li>(81) 0000-0000</li>
+          <li>Recife, Pernambuco</li>
+          <li>Campus Recife — IFPE</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ProtoLabs — Instituto Federal de Pernambuco. Todos os direitos reservados.</p>
+      <span class="proto-badge">Protótipo Educacional</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const components = [
+  {code:'PL-001',name:'Resistor 10kΩ',type:'Resistor',qty:45,status:'Funcional'},
+  {code:'PL-002',name:'Capacitor 100µF',type:'Capacitor',qty:18,status:'Funcional'},
+  {code:'PL-003',name:'Transistor BC547',type:'BJT',qty:22,status:'Funcional'},
+  {code:'PL-004',name:'Diodo 1N4007',type:'Diodo',qty:31,status:'Funcional'},
+  {code:'PL-005',name:'LED vermelho 5mm',type:'LED',qty:60,status:'Funcional'},
+  {code:'PL-006',name:'Capacitor 47µF',type:'Capacitor',qty:8,status:'Restrito'},
+  {code:'PL-007',name:'Transistor TIP41C',type:'BJT',qty:5,status:'Restrito'},
+  {code:'PL-008',name:'CI NE555',type:'Circuito Integrado',qty:14,status:'Funcional'},
+  {code:'PL-009',name:'MOSFET IRF540',type:'MOSFET',qty:3,status:'Restrito'},
+  {code:'PL-010',name:'Capacitor 1000µF',type:'Capacitor',qty:2,status:'Não funcional'},
+];
+let activeFilter = 'Todos';
+function renderTable(data){
+  const tbody = document.getElementById('comp-tbody');
+  tbody.innerHTML = data.map(c=>{
+    const cls = c.status==='Funcional'?'status-ok':c.status==='Restrito'?'status-warn':'status-bad';
+    const dot = c.status==='Funcional'?'●':'●';
+    return `<tr>
+      <td style="color:rgba(255,255,255,0.4);font-size:12px">${c.code}</td>
+      <td style="font-weight:500;color:#fff">${c.name}</td>
+      <td style="color:rgba(255,255,255,0.5)">${c.type}</td>
+      <td>${c.qty}</td>
+      <td><span class="status-badge ${cls}">${c.status}</span></td>
+    </tr>`;
+  }).join('');
+}
+function filterDemo(f){
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('active')});
+  event.target.classList.add('active');
+  const filtered = f==='Todos'?components:components.filter(c=>c.status===f);
+  renderTable(filtered);
+}
+renderTable(components);
+
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+
+document.querySelectorAll('.demo-nav-item:not(.active)').forEach(item=>{
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.demo-nav-item').forEach(i=>i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.textContent.trim();
+    const map = {'Todos':'Todos','Funcionais':'Funcional','Restritos':'Restrito','Não funcionais':'Não funcional'};
+    const filtered = map[f]==='Todos'?components:components.filter(c=>c.status===map[f]);
+    renderTable(filtered);
+  });
+});
+</script>
+</body>
+</html>

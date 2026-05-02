@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProtoLabs — Catálogo de Empréstimos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0a1628;--navy-mid:#0f2040;--navy-light:#162d54;
+--teal:#00d4a8;--teal-dim:#00a882;--teal-bg:#e6faf6;
+--accent:#3b7eff;--accent-bg:#eff4ff;
+--text-primary:#0a1628;--text-secondary:#4a5568;--text-muted:#8a95a6;
+--surface:#ffffff;--surface-2:#f7f9fc;--surface-3:#eef2f8;
+--border:#e2e8f0;--green:#22c55e;--amber:#d97706;
+--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:32px;
+--shadow:0 16px 50px rgba(10,22,40,0.1);--shadow-strong:0 24px 80px rgba(10,22,40,0.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--text-primary);background:linear-gradient(180deg,#fff 0%,var(--surface-2) 42%,#fff 100%);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;line-height:1.15;letter-spacing:-0.02em}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:'DM Sans',sans-serif}
+button{cursor:pointer}
+.i{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.i-sm{width:15px;height:15px}.i-lg{width:22px;height:22px}
+.container{max-width:1180px;margin:0 auto}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;display:flex;align-items:center;gap:8px}
+.nav-logo-dot{width:8px;height:8px;background:var(--teal);border-radius:50%;display:inline-block}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.7);font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-actions{display:flex;align-items:center;gap:0.75rem}
+.nav-badge{background:rgba(0,212,168,0.15);border:1px solid rgba(0,212,168,0.3);color:var(--teal);font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
+.nav-btn{display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:var(--navy);font-weight:800;border:none;border-radius:var(--radius-sm);padding:8px 13px;font-size:13px;transition:transform 0.15s,background 0.15s}
+.nav-btn:hover{background:var(--teal-dim);transform:translateY(-1px)}
+
+.hero{background:var(--navy);min-height:calc(100vh - 62px);padding:124px 2rem 56px;position:relative;overflow:hidden;color:#fff}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,126,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,126,255,0.05) 1px,transparent 1px);background-size:60px 60px;opacity:0.7}
+.hero-glow{position:absolute;top:-220px;right:-180px;width:620px;height:620px;background:radial-gradient(circle,rgba(0,212,168,0.13),transparent 68%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-160px;left:-120px;width:520px;height:520px;background:radial-gradient(circle,rgba(59,126,255,0.12),transparent 70%);pointer-events:none}
+.hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:3rem;align-items:center}
+.hero-top-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,168,0.1);border:1px solid rgba(0,212,168,0.25);border-radius:30px;padding:6px 16px;margin-bottom:2rem}
+.badge-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.82)}}
+.hero-top-badge span{color:var(--teal);font-size:13px;font-weight:600}
+.hero-title{font-size:clamp(2.65rem,5.5vw,4.8rem);font-weight:800;max-width:840px;margin-bottom:1.25rem}
+.hero-title span{color:var(--teal)}
+.hero-sub{font-size:18px;color:rgba(255,255,255,0.64);max-width:650px;line-height:1.75;margin-bottom:2rem}
+.search-panel{background:#fff;border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-lg);padding:10px;display:grid;grid-template-columns:1fr auto;gap:8px;max-width:710px;box-shadow:0 20px 70px rgba(0,0,0,0.22)}
+.search-panel label{display:flex;align-items:center;gap:10px;color:var(--text-muted);padding:0 12px}
+.search-panel input{border:none;outline:none;width:100%;font-size:15px;color:var(--text-primary);padding:12px 0}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:var(--navy);font-weight:800;border:none;border-radius:var(--radius-md);padding:13px 20px;font-size:14px;transition:transform 0.15s,background 0.15s}
+.btn-primary:hover{background:var(--teal-dim);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--navy);font-weight:700;border:1px solid var(--border);border-radius:var(--radius-md);padding:11px 16px;font-size:13px;transition:all 0.15s}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal-dim)}
+.hero-stats{margin-top:2.5rem;display:flex;gap:2.5rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:2rem}
+.hero-stat .num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#fff}
+.hero-stat .num span{color:var(--teal)}
+.hero-stat .lbl{font-size:13px;color:rgba(255,255,255,0.5);margin-top:2px}
+
+.request-card{background:linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04));border:1px solid rgba(255,255,255,0.13);border-radius:var(--radius-xl);padding:1.5rem;box-shadow:0 24px 80px rgba(0,0,0,0.24);backdrop-filter:blur(10px)}
+.request-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:1rem;margin-bottom:1rem}
+.request-top h3{font-size:17px;color:#fff}
+.secure-badge{display:inline-flex;align-items:center;gap:6px;color:var(--teal);background:rgba(0,212,168,0.1);border:1px solid rgba(0,212,168,0.25);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+.request-list{display:flex;flex-direction:column;gap:0.75rem}
+.request-item{display:flex;align-items:center;gap:0.85rem;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-md);padding:0.9rem}
+.request-icon{width:38px;height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;background:rgba(0,212,168,0.12);color:var(--teal);flex-shrink:0}
+.request-item h4{font-size:13px;color:#fff;margin-bottom:2px}
+.request-item p{font-size:12px;color:rgba(255,255,255,0.48)}
+.request-progress{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1)}
+.request-progress-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem}
+.request-progress-top span{font-size:12px;color:rgba(255,255,255,0.45)}
+.request-progress-top strong{font-size:12px;color:#fff}
+.progress-track{height:7px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden}
+.progress-fill{height:100%;width:72%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#6ee7d0)}
+.request-total{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1)}
+.request-total span{font-size:12px;color:rgba(255,255,255,0.45)}
+.request-total strong{font-family:'Syne',sans-serif;font-size:1.55rem;color:#fff}
+.request-card .btn-primary{width:100%;margin-top:1rem}
+
+section{padding:5.5rem 2rem}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:2.5rem}
+.section-label{font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:0.75rem}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--navy);margin-bottom:0.75rem}
+.section-subtitle{font-size:16px;color:var(--text-secondary);max-width:620px;line-height:1.75}
+.filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap}
+.filter-chip{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:800;border:1px solid var(--border);color:var(--text-secondary);background:#fff;transition:all 0.15s}
+.filter-chip:hover,.filter-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.platform-strip{position:relative;z-index:3;margin-top:-36px;padding:0 2rem}
+.strip-inner{max-width:1180px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-strong);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.strip-item{padding:1.15rem 1.25rem;display:flex;align-items:center;gap:0.8rem;border-right:1px solid var(--border)}
+.strip-item:last-child{border-right:none}
+.strip-icon{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--teal-bg);color:var(--teal-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.strip-item strong{display:block;font-size:13px;color:var(--navy)}
+.strip-item span{display:block;font-size:12px;color:var(--text-secondary);margin-top:1px}
+
+.catalog-shell{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.5rem;align-items:start}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.item-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.15rem;position:relative;transition:transform 0.15s,border-color 0.15s,box-shadow 0.15s;overflow:hidden}
+.item-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--teal),rgba(59,126,255,0.65));opacity:0;transition:opacity 0.15s}
+.item-card:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:var(--shadow)}
+.item-card:hover::before{opacity:1}
+.item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.item-icon{width:46px;height:46px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;background:var(--teal-bg);color:var(--teal-dim)}
+.item-code{font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:3px}
+.item-card h3{font-size:18px;margin-bottom:4px}
+.item-type{display:inline-flex;margin-bottom:0.7rem;color:var(--accent);background:var(--accent-bg);border:1px solid rgba(59,126,255,0.12);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:800}
+.item-desc{font-size:13px;color:var(--text-secondary);line-height:1.55;margin-bottom:1rem}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-ok{background:rgba(34,197,94,0.1);color:#16a34a;border:1px solid rgba(34,197,94,0.18)}
+.badge-low{background:rgba(217,119,6,0.1);color:var(--amber);border:1px solid rgba(217,119,6,0.18)}
+.item-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;border-top:1px solid var(--border);padding-top:1rem;margin-top:1rem}
+.meta-box{background:var(--surface-2);border-radius:var(--radius-sm);padding:0.65rem}
+.meta-box span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:800;color:var(--text-muted)}
+.meta-box strong{display:block;font-size:13px;margin-top:2px;color:var(--navy)}
+.item-actions{display:flex;gap:0.5rem;margin-top:1rem}
+.item-actions .btn-primary{flex:1;padding:11px 13px}
+.item-actions .btn-outline{padding:11px 13px}
+.empty-state{grid-column:1/-1;background:#fff;border:1px dashed var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;color:var(--text-secondary)}
+.empty-state strong{display:block;color:var(--navy);font-family:'Syne',sans-serif;font-size:18px;margin-bottom:0.3rem}
+
+.side-panel{position:sticky;top:82px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow)}
+.side-panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.side-panel-badge{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(0,168,130,0.18);background:var(--teal-bg);color:#0f766e;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:800;white-space:nowrap}
+.side-panel h3{font-size:17px;margin-bottom:0.35rem}
+.side-panel p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.request-form{display:grid;gap:0.65rem;margin:1rem 0}
+.form-field{display:flex;flex-direction:column;gap:0.25rem}
+.form-field label{font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted)}
+.form-field input,.form-field select{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 10px;background:var(--surface-2);font-size:13px;color:var(--text-primary);outline:none}
+.form-field input:focus,.form-field select:focus{border-color:var(--teal);background:#fff}
+.summary-list{display:flex;flex-direction:column;gap:0.8rem;margin:1.25rem 0}
+.summary-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--border);padding-bottom:0.8rem}
+.summary-row span{color:var(--text-secondary)}
+.summary-row strong{color:var(--navy)}
+.notice{background:var(--teal-bg);border:1px solid rgba(0,168,130,0.18);border-radius:var(--radius-md);padding:0.9rem;color:#0f766e;font-size:12.5px;line-height:1.55;margin-bottom:1rem}
+.side-panel .btn-primary{width:100%}
+
+#kits{background:#fff}
+.kits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.kit-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.35rem;transition:transform 0.15s,border-color 0.15s,box-shadow 0.15s}
+.kit-card:hover{transform:translateY(-2px);border-color:var(--teal)}
+.kit-card.featured{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:var(--shadow-strong)}
+.kit-card.featured p,.kit-card.featured .kit-items span{color:rgba(255,255,255,0.62)}
+.kit-card.featured .kit-icon{background:rgba(0,212,168,0.12);border-color:rgba(0,212,168,0.25);color:var(--teal)}
+.kit-card.featured .btn-outline{color:#fff;border-color:rgba(255,255,255,0.2)}
+.kit-card.featured .btn-outline:hover{background:rgba(255,255,255,0.08);color:#fff}
+.kit-card h3{font-size:18px;margin:1rem 0 0.4rem}
+.kit-card p{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem}
+.kit-icon{width:44px;height:44px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;background:#fff;color:var(--accent);border:1px solid var(--border)}
+.kit-items{display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.1rem}
+.kit-items span{display:flex;align-items:center;gap:0.5rem;font-size:12.5px;color:var(--text-secondary)}
+.kit-items .i{color:var(--teal-dim)}
+
+#processo{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+#processo .hero-grid{opacity:0.28}
+#processo .section-title{color:#fff}
+#processo .section-subtitle{color:rgba(255,255,255,0.58)}
+.steps{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.step{background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:1.25rem;position:relative;overflow:hidden}
+.step::after{content:'';position:absolute;left:1.25rem;right:1.25rem;bottom:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);opacity:0.65}
+.step-num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,212,168,0.1);border:1px solid rgba(0,212,168,0.28);color:var(--teal);font-family:'Syne',sans-serif;font-weight:800;margin-bottom:1rem}
+.step h3{font-size:16px;margin-bottom:0.45rem}
+.step p{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65}
+
+footer{background:var(--navy);padding:3rem 2rem;color:rgba(255,255,255,0.58);border-top:1px solid rgba(255,255,255,0.08)}
+.footer-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff}
+.footer-inner p{font-size:13px}
+.toast{position:fixed;right:24px;bottom:24px;z-index:200;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:12px 16px;display:flex;align-items:center;gap:9px;box-shadow:0 16px 50px rgba(0,0,0,0.25);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity 0.2s,transform 0.2s}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:1000px){
+.hero-layout,.catalog-shell{grid-template-columns:1fr}
+.request-card,.side-panel{position:relative;top:auto}
+.catalog-grid,.kits-grid,.steps{grid-template-columns:1fr 1fr}
+.nav-links{display:none}
+.strip-inner{grid-template-columns:1fr}.strip-item{border-right:none;border-bottom:1px solid var(--border)}.strip-item:last-child{border-bottom:none}
+}
+@media(max-width:680px){
+.nav-inner{padding:0 1rem}.nav-btn{display:none}
+.hero{padding:104px 1rem 48px}.search-panel{grid-template-columns:1fr}.search-panel .btn-primary{width:100%}
+section{padding:4rem 1rem}.section-head{align-items:flex-start;flex-direction:column}
+.catalog-grid,.kits-grid,.steps{grid-template-columns:1fr}
+.item-meta{grid-template-columns:1fr}.item-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M6 6h15l-2 8H8L6 3H3"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-5"></path></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"></rect><path d="M3 9h4M3 15h4M17 9h4M17 15h4M9 3v4M15 3v4M9 17v4M15 17v4"></path></symbol>
+  <symbol id="i-resistor" viewBox="0 0 24 24"><path d="M3 12h3l2-4 3 8 3-8 3 8 2-4h2"></path></symbol>
+  <symbol id="i-capacitor" viewBox="0 0 24 24"><path d="M4 12h6"></path><path d="M14 12h6"></path><path d="M10 6v12"></path><path d="M14 6v12"></path></symbol>
+  <symbol id="i-diode" viewBox="0 0 24 24"><path d="M4 12h5"></path><path d="M15 12h5"></path><path d="m9 7 6 5-6 5V7z"></path><path d="M15 7v10"></path></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="m4 7.5 8 4.5 8-4.5"></path><path d="M12 12v9"></path></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"></path></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></symbol>
+</svg>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#inicio"><span class="nav-logo-dot"></span>ProtoLabs</a>
+    <ul class="nav-links">
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#kits">Kits</a></li>
+      <li><a href="#processo">Como solicitar</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-badge">IFPE</span>
+      <a class="nav-btn" href="#catalogo"><svg class="i i-sm"><use href="#i-cart"></use></svg>Solicitar</a>
+    </div>
+  </div>
+</nav>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="container hero-layout">
+      <div>
+        <div class="hero-top-badge"><span class="badge-dot"></span><span>Catálogo oficial de componentes aprovados</span></div>
+        <h1 class="hero-title">Reserve componentes recuperados para <span>aulas, protótipos e projetos técnicos</span></h1>
+        <p class="hero-sub">Acesso controlado aos componentes que passaram por triagem, diagnóstico e validação técnica no sistema interno do ProtoLabs.</p>
+        <div class="search-panel">
+          <label>
+            <svg class="i"><use href="#i-search"></use></svg>
+            <input id="busca" type="search" placeholder="Buscar por resistor, NE555, capacitor, LED...">
+          </label>
+          <button class="btn-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">248</div><div class="lbl">Componentes aprovados</div></div>
+          <div class="hero-stat"><div class="num">12</div><div class="lbl">Kits disponíveis</div></div>
+          <div class="hero-stat"><div class="num">87<span>%</span></div><div class="lbl">Taxa de aproveitamento</div></div>
+        </div>
+      </div>
+      <aside class="request-card" aria-label="Resumo da solicitação">
+        <div class="request-top">
+          <h3>Reserva em análise</h3>
+          <span class="secure-badge"><svg class="i i-sm"><use href="#i-shield"></use></svg>Validado</span>
+        </div>
+        <div class="request-list">
+          <div class="request-item">
+            <div class="request-icon"><svg class="i"><use href="#i-resistor"></use></svg></div>
+            <div><h4>Resistor 10k ohms</h4><p>30 unidades para bancada didática</p></div>
+          </div>
+          <div class="request-item">
+            <div class="request-icon"><svg class="i"><use href="#i-chip"></use></svg></div>
+            <div><h4>CI NE555</h4><p>4 unidades com laudo aprovado</p></div>
+          </div>
+          <div class="request-item">
+            <div class="request-icon"><svg class="i"><use href="#i-calendar"></use></svg></div>
+            <div><h4>Prazo sugerido</h4><p>7 dias, renovável mediante disponibilidade</p></div>
+          </div>
+        </div>
+        <div class="request-progress">
+          <div class="request-progress-top"><span>Etapas de aprovação</span><strong>2 de 3 concluídas</strong></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+        <div class="request-total"><span>Itens na pré-reserva</span><strong>34</strong></div>
+        <button class="btn-primary" onclick="showToast('Solicitação enviada para validação acadêmica')"><svg class="i"><use href="#i-arrow"></use></svg>Enviar solicitação</button>
+      </aside>
+    </div>
+  </section>
+
+  <div class="platform-strip" aria-label="Garantias do catálogo">
+    <div class="strip-inner">
+      <div class="strip-item">
+        <div class="strip-icon"><svg class="i"><use href="#i-shield"></use></svg></div>
+        <div><strong>Itens validados</strong><span>Todos passaram por laudo técnico interno</span></div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon"><svg class="i"><use href="#i-calendar"></use></svg></div>
+        <div><strong>Retirada controlada</strong><span>Prazo, turma e responsável registrados</span></div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon"><svg class="i"><use href="#i-box"></use></svg></div>
+        <div><strong>Estoque atualizado</strong><span>Disponibilidade sincronizada com o laboratório</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="catalogo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Itens Aprovados</p>
+          <h2 class="section-title">Componentes disponíveis para empréstimo</h2>
+          <p class="section-subtitle">Somente itens classificados como funcionais ou funcionais com restrição aparecem aqui. A retirada depende de aprovação do responsável técnico.</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-chip active" onclick="filterItems('todos',this)">Todos</button>
+          <button class="filter-chip" onclick="filterItems('Resistor',this)">Resistores</button>
+          <button class="filter-chip" onclick="filterItems('Capacitor',this)">Capacitores</button>
+          <button class="filter-chip" onclick="filterItems('Semicondutor',this)">Semicondutores</button>
+          <button class="filter-chip" onclick="filterItems('CI',this)">CIs</button>
+        </div>
+      </div>
+      <div class="catalog-shell">
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <aside class="side-panel">
+          <div class="side-panel-top">
+            <div>
+              <h3>Resumo da reserva</h3>
+              <p>Seleção demonstrativa para apresentar como o usuário acompanha itens, prazo e retirada.</p>
+            </div>
+            <span class="side-panel-badge"><svg class="i i-sm"><use href="#i-shield"></use></svg>Oficial</span>
+          </div>
+          <div class="request-form">
+            <div class="form-field">
+              <label>Finalidade</label>
+              <select>
+                <option>Aula prática</option>
+                <option>Projeto integrador</option>
+                <option>Protótipo de laboratório</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Responsável</label>
+              <input value="Prof. Ricardo" aria-label="Responsável pela solicitação">
+            </div>
+          </div>
+          <div class="summary-list">
+            <div class="summary-row"><span>Itens selecionados</span><strong id="count-items">0</strong></div>
+            <div class="summary-row"><span>Prazo padrão</span><strong>7 dias</strong></div>
+            <div class="summary-row"><span>Retirada</span><strong>Lab. Eletrônica</strong></div>
+          </div>
+          <div class="notice">Todos os componentes retornam ao ProtoLabs para conferência, baixa de estoque e atualização do histórico de uso.</div>
+          <button class="btn-primary" onclick="showToast('Pré-reserva pronta para conferência')"><svg class="i"><use href="#i-file"></use></svg>Gerar pré-reserva</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="kits">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Combos Educacionais</p>
+          <h2 class="section-title">Kits recomendados</h2>
+          <p class="section-subtitle">Conjuntos montados a partir de componentes aprovados, pensados para aulas práticas e projetos de curta duração.</p>
+        </div>
+      </div>
+      <div class="kits-grid">
+        <article class="kit-card featured">
+          <div class="kit-icon"><svg class="i"><use href="#i-box"></use></svg></div>
+          <h3>Eletrônica Básica</h3>
+          <p>Kit para introdução a protoboard, leitura de componentes e circuitos simples.</p>
+          <div class="kit-items">
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>30 resistores variados</span>
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>10 capacitores cerâmicos</span>
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>20 LEDs e diodos</span>
+          </div>
+          <button class="btn-outline" onclick="showToast('Kit Eletrônica Básica adicionado')">Adicionar kit</button>
+        </article>
+        <article class="kit-card">
+          <div class="kit-icon"><svg class="i"><use href="#i-chip"></use></svg></div>
+          <h3>Semicondutores</h3>
+          <p>Conjunto para atividades de chaveamento, amplificação e testes com transistores.</p>
+          <div class="kit-items">
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>8 transistores BC547</span>
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>3 transistores TIP41C</span>
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>2 MOSFETs IRF540</span>
+          </div>
+          <button class="btn-outline" onclick="showToast('Kit Semicondutores adicionado')">Adicionar kit</button>
+        </article>
+        <article class="kit-card">
+          <div class="kit-icon"><svg class="i"><use href="#i-chip"></use></svg></div>
+          <h3>CIs Lógicos</h3>
+          <p>Componentes para lógica digital, temporização e primeiros circuitos integrados.</p>
+          <div class="kit-items">
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>4 temporizadores NE555</span>
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>3 amplificadores LM741</span>
+            <span><svg class="i i-sm"><use href="#i-check"></use></svg>10 portas lógicas 74HC</span>
+          </div>
+          <button class="btn-outline" onclick="showToast('Kit CIs Lógicos adicionado')">Adicionar kit</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo">
+    <div class="hero-grid"></div>
+    <div class="container">
+      <p class="section-label">Fluxo Oficial</p>
+      <h2 class="section-title">Como funciona a solicitação</h2>
+      <p class="section-subtitle">A página é voltada para visualização e reserva. O controle técnico continua acontecendo no sistema interno.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><h3>Escolha os itens</h3><p>O usuário navega pelo catálogo e seleciona componentes aprovados pelo laboratório.</p></div>
+        <div class="step"><div class="step-num">02</div><h3>Informe a finalidade</h3><p>A solicitação indica turma, professor, projeto ou atividade prática vinculada.</p></div>
+        <div class="step"><div class="step-num">03</div><h3>Aguarde validação</h3><p>Um responsável técnico confere disponibilidade, prazo e adequação da retirada.</p></div>
+        <div class="step"><div class="step-num">04</div><h3>Retire no laboratório</h3><p>A retirada e a devolução são registradas para manter o estoque atualizado.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">ProtoLabs</div>
+      <p>Catálogo oficial de empréstimo de componentes reaproveitados.</p>
+    </div>
+    <p>Projeto Acadêmico — Instituto Federal de Pernambuco</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><svg class="i"><use href="#i-check"></use></svg><span id="toast-text"></span></div>
+
+<script>
+const items = [
+  {code:'PL-001',name:'Resistor 10k ohms',type:'Resistor',icon:'resistor',qty:78,condition:'Funcional',desc:'Pacote para divisores de tensão, pull-up, pull-down e práticas introdutórias.'},
+  {code:'PL-003',name:'Capacitor 100uF / 16V',type:'Capacitor',icon:'capacitor',qty:31,condition:'Funcional',desc:'Indicado para filtragem, desacoplamento e experimentos com fontes simples.'},
+  {code:'PL-005',name:'Transistor BC547',type:'Semicondutor',icon:'chip',qty:22,condition:'Funcional',desc:'Transistor BJT NPN para chaveamento, amplificação e testes de polarização.'},
+  {code:'PL-007',name:'Diodo 1N4007',type:'Semicondutor',icon:'diode',qty:31,condition:'Funcional',desc:'Diodo retificador aprovado para montagens de proteção e fontes didáticas.'},
+  {code:'PL-008',name:'LED Vermelho 5mm',type:'Semicondutor',icon:'diode',qty:60,condition:'Funcional',desc:'LEDs para sinalização visual, testes de corrente e aulas de prototipagem.'},
+  {code:'PL-009',name:'CI NE555',type:'CI',icon:'chip',qty:14,condition:'Funcional',desc:'Circuito integrado temporizador para osciladores, timers e atividades de bancada.'},
+  {code:'PL-010',name:'CI LM741',type:'CI',icon:'chip',qty:9,condition:'Funcional',desc:'Amplificador operacional para práticas de ganho, filtros e comparação de sinais.'},
+  {code:'PL-011',name:'MOSFET IRF540',type:'Semicondutor',icon:'chip',qty:3,condition:'Restrito',desc:'Uso supervisionado em chaveamento de cargas, com observação técnica no laudo.'}
+];
+let selectedCount = 0;
+
+function svgIcon(name){
+  return `<svg class="i i-lg"><use href="#i-${name}"></use></svg>`;
+}
+
+function renderItems(list = items){
+  const grid = document.getElementById('catalog-grid');
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state"><strong>Nenhum componente encontrado</strong><p>Tente buscar por código, tipo ou nome técnico do componente.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(item => {
+    const badge = item.condition === 'Restrito' ? 'badge-low' : 'badge-ok';
+    const reserved = Math.max(1, Math.round(item.qty * 0.18));
+    return `<article class="item-card">
+      <div class="item-head">
+        <div class="item-icon">${svgIcon(item.icon)}</div>
+        <span class="badge ${badge}">${item.condition}</span>
+      </div>
+      <div class="item-code">${item.code}</div>
+      <h3>${item.name}</h3>
+      <span class="item-type">${item.type}</span>
+      <p class="item-desc">${item.desc}</p>
+      <div class="item-meta">
+        <div class="meta-box"><span>Estoque</span><strong>${item.qty} un.</strong></div>
+        <div class="meta-box"><span>Reservado</span><strong>${reserved} un.</strong></div>
+        <div class="meta-box"><span>Prazo</span><strong>7 dias</strong></div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-primary" onclick="addItem('${item.name}')"><svg class="i i-sm"><use href="#i-cart"></use></svg>Reservar</button>
+        <button class="btn-outline" onclick="showToast('Laudo técnico disponível para ${item.code}')"><svg class="i i-sm"><use href="#i-file"></use></svg>Laudo</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function filterItems(type, el){
+  document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+  el.classList.add('active');
+  renderItems(type === 'todos' ? items : items.filter(item => item.type === type));
+}
+
+function addItem(name){
+  selectedCount += 1;
+  document.getElementById('count-items').textContent = selectedCount;
+  showToast(`${name} adicionado à pré-reserva`);
+}
+
+function showToast(message){
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = message;
+  toast.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+document.getElementById('busca').addEventListener('input', event => {
+  const q = event.target.value.trim().toLowerCase();
+  const filtered = items.filter(item => `${item.code} ${item.name} ${item.type}`.toLowerCase().includes(q));
+  renderItems(filtered);
+});
+
+renderItems();
+</script>
+</body>
+</html>
